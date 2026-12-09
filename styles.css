@@ -548,24 +548,34 @@ button { font: inherit; color: inherit; background: none; border: none; padding:
   margin-top: 8px;
 }
 .equip-row {
-  position: relative;
-  padding: 16px 0 16px 24px;
+   display: flex;
+   gap: 18px;
+   align-items: flex-start;
+   padding: 16px 0;
   border-bottom: 1px solid var(--line-soft);
 }
 .equip-row:last-child { border-bottom: none; padding-bottom: 0; }
-.equip-row::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 26px;
-  width: 9px;
-  height: 1px;
-  background: var(--accent);
+.equip-row__icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  background: rgba(47,125,114,0.06);
+  color: var(--accent);
+  transition: all var(--transition);
+}
+.equip-row:hover .equip-row__icon {
+  border-color: #9fc5be;
+  background: rgba(47,125,114,0.12);
 }
 .equip-row__line {
   font-size: 15px;
   line-height: 1.8;
   color: var(--ink-muted);
+   padding-top: 9px;
 }
 .equip-row__line strong {
   font-weight: 700;
